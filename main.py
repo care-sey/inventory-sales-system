@@ -12,6 +12,15 @@ def create_tables():
     price REAL NOT NULL,
     stock INTEGER NOT NULL DEFAULT 0 )
     """)
+    cur.execute("""
+    CREATE TABLE IF NOT EXISTS sales
+    (id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    price_sale REAL NOT NULL,
+    sale_date TEXT NOT NULL,
+    FOREIGN KEY (product_id) REFERENCES products(id))
+    """)
     conn.commit()
     conn.close()
 
